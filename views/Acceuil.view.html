@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil - Todo App</title>
+    <link rel="stylesheet" href="views/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="page-header">
+            <div>
+                <h1>Ma Todo List</h1>
+                <p>Gérez vos tâches rapidement et proprement.</p>
+            </div>
+            <a href="?page=logout">Se déconnecter</a>
+        </div>
+
+        <div class="card">
+            <h2>Ajouter une tâche</h2>
+            <form action="?page=add_todo" method="post" class="form-grid">
+                <input type="text" name="title" placeholder="Titre" required>
+                <input type="text" name="description" placeholder="Description" required>
+                <select name="priority">
+                    <option value="low">Faible</option>
+                    <option value="medium" selected>Moyenne</option>
+                    <option value="high">Élevée</option>
+                </select>
+                <input type="datetime-local" name="due_date">
+                <button type="submit">Ajouter</button>
+            </form>
+        </div>
+
+        <?php if (empty($todos)): ?>
+            <div class="message">Aucune tâche trouvée. Ajoutez une nouvelle tâche ci-dessus !</div>
+        <?php else: ?>
+            <ul class="todo-list">
+                <?php foreach ($todos as $todo): ?>
+                    <li class="todo-item">
+                        <div class="content">
+                            <h3><?php echo htmlspecialchars($todo['title']); ?> <?php echo $todo['is_done'] ? '<span class="badge done">Terminée</span>' : ''; ?></h3>
+                            <p><?php echo htmlspecialchars($todo['description']); ?></p>
+                            <div class="todo-meta">
+                                <span class="badge <?php echo htmlspecialchars($todo['priority']); ?>"><?php echo ucfirst(htmlspecialchars($todo['priority'])); ?></span>
+                                <span class="badge"><?php echo htmlspecialchars($todo['due_date'] ? $todo['due_date'] : 'Pas de date'); ?></span>
+                            </div>
+                        </div>
+                        <div class="todo-actions">
+                            <form action="?page=update_todo" method="post">
+                                <input type="hidden" name="id" value="<?php echo $todo['id']; ?>">
+                                <input type="hidden" name="title" value="<?php echo htmlspecialchars($todo['title']); ?>">
+                                <input type="hidden" name="description" value="<?php echo htmlspecialchars($todo['description']); ?>">
+                                <input type="hidden" name="priority" value="<?php echo htmlspecialchars($todo['priority']); ?>">
+                                <input type="hidden" name="due_date" value="<?php echo htmlspecialchars($todo['due_date']); ?>">
+                                <button type="submit" class="update">Modifier</button>
+                            </form>
+                            <?php if (!$todo['is_done']): ?>
+                                <form action="?page=complete_todo" method="post">
+                                    <input type="hidden" name="id" value="<?php echo $todo['id']; ?>">
+                                    <button type="submit" class="complete">Terminer</button>
+                                </form>
+                            <?php endif; ?>
+                            <form action="?page=delete_todo" method="post">
+                                <input type="hidden" name="id" value="<?php echo $todo['id']; ?>">
+                                <button type="submit" class="delete">Supprimer</button>
+                            </form>
+                        </div>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        <?php endif; ?>
+    </div>
+</body>
+</html>

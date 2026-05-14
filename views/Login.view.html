@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="views/css/style.css">
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-card card">
+            <div class="auth-header">
+                <h1>Bienvenue</h1>
+                <p>Connectez-vous pour accéder à votre espace de gestion de tâches.</p>
+            </div>
+            <?php if (!empty($error)): ?>
+                <div class="error-message"><?php echo htmlspecialchars($error); ?></div>
+            <?php endif; ?>
+            <form action="?page=login" method="post">
+                <div class="form-control">
+                    <label for="email">Email</label>
+                    <input id="email" type="email" name="email" placeholder="exemple@domaine.com" required>
+                </div>
+                <div class="form-control">
+                    <label for="password">Mot de passe</label>
+                    <input id="password" type="password" name="password" placeholder="Entrez votre mot de passe" required>
+                </div>
+                <button type="submit">Se connecter</button>
+            </form>
+            <div class="auth-links">
+                <span>Pas encore de compte ?</span>
+                <a href="?page=register">Créer un compte</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
